@@ -1,0 +1,152 @@
+/* =========================
+   Root layout
+   ========================= */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* =========================
+   Heading
+   ========================= */
+.heading {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  color: #0f172a; /* slate-900 */
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
+/* =========================
+   Error state
+   ========================= */
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   Users grid
+   ========================= */
+.list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* =========================
+   User card
+   ========================= */
+.userCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.25rem 1.4rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+/* Hover for pointer devices only */
+@media (hover: hover) {
+  .userCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  }
+}
+
+/* =========================
+   User info
+   ========================= */
+.userCard span {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #020617; /* slate-950 */
+}
+
+/* Role styling */
+.userCard span + text,
+.userCard {
+  font-size: 0.9rem;
+  color: #475569; /* slate-600 */
+}
+
+/* =========================
+   Delete button
+   ========================= */
+.userCard button {
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
+}
+
+/* Hover */
+@media (hover: hover) {
+  .userCard button:hover {
+    background: #dc2626;
+    transform: scale(1.04);
+  }
+}
+
+/* Active */
+.userCard button:active {
+  transform: scale(0.97);
+}
+
+/* =========================
+   Tablet layout
+   ========================= */
+@media (max-width: 768px) {
+  .userCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .userCard button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* =========================
+   Small mobile
+   ========================= */
+@media (max-width: 360px) {
+  .heading {
+    font-size: 1.35rem;
+  }
+
+  .userCard {
+    padding: 1rem;
+  }
+}

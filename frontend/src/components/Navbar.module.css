@@ -1,0 +1,113 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #f9fafb;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* single line on desktop */
+}
+
+.break {
+  display: inline;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.userName {
+  font-weight: 500;
+}
+
+.role {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.logoutBtn {
+  padding: 0.45rem 1rem;
+
+  background: #ef4444;
+  color: white;
+
+  border: none;
+  border-radius: 0.5rem;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.logoutBtn:active {
+  transform: translateY(0);
+}
+
+.logoutBtn:focus {
+  outline: 2px solid #fca5a5;
+  outline-offset: 2px;
+}
+
+/* --- Mobile responsiveness --- */
+@media (max-width: 640px) {
+  .brand {
+    font-size: 1rem;       /* smaller brand text */
+    white-space: normal;    /* allow wrapping */
+    line-height: 1.2;
+  }
+
+  .break {
+    display: block;         /* each word on a new line */
+  }
+
+  .userName {
+    font-size: 0.8rem;
+  }
+
+  .role {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .logoutBtn {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .userSection {
+    gap: 0.5rem;
+  }
+}

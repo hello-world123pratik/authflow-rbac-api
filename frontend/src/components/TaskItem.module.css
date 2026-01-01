@@ -1,0 +1,239 @@
+/* =========================
+   GLOBAL SAFETY
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+
+  background: #ffffff;
+  border-radius: 0.75rem;
+  border-left: 4px solid transparent;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   TASK STATE
+========================= */
+.completed {
+  border-left-color: #22c55e;
+  opacity: 0.95;
+}
+
+.pending {
+  border-left-color: #f59e0b;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* =========================
+   TEXT
+========================= */
+.title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+.status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.done {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
+
+.todo {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+button {
+  border: none;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.45rem;
+
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  width: fit-content;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.toggleBtn {
+  background: #3b82f6;
+  color: white;
+}
+
+.toggleBtn:hover {
+  background: #2563eb;
+}
+
+.deleteBtn {
+  background: #ef4444;
+  color: white;
+}
+
+.deleteBtn:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   EDIT MODE
+========================= */
+.card.editing {
+  background: linear-gradient(
+    to right,
+    rgba(59, 130, 246, 0.06),
+    #ffffff
+  );
+  border-left-color: #3b82f6;
+}
+
+.card.editing .content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 520px;
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   RESPONSIVE FIXES
+========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .card {
+    padding: 1rem 1.25rem;
+  }
+
+  .card.editing .content {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  button {
+    min-height: 38px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .card {
+    padding: 0.85rem 1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .status {
+    margin-top: 0.25rem;
+  }
+}
