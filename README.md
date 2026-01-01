@@ -160,7 +160,14 @@ Ready for Docker, Redis, logging, or microservices
 
 ## API Documentation
 
-Swagger / Postman can be used to test all endpoints
+## API Documentation
+
+The backend API includes **Swagger (OpenAPI) documentation**. You can access it at:
+
+[Swagger UI](http://localhost:5000/api-docs)
+
+> Note: The URL above works when the backend server is running locally.  
+> For protected routes, make sure to use the **Authorize** button in Swagger to provide a JWT token.
 
 Well-structured REST APIs with proper status codes
 
@@ -168,4 +175,3 @@ Well-structured REST APIs with proper status codes
 ## Author
 
 Pratik Shirsath
-Backend Developer Intern Applicant
